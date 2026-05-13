@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ThinkFlow AI Ultra</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#060610;
+  --surface:#0d0d1f;
+  --card:#11112a;
+  --border:#1e1e40;
+  --accent:#4f46e5;
+  --accent2:#06b6d4;
+  --accent3:#f59e0b;
+  --text:#eeeeff;
+  --muted:#6b7280;
+  --glow:rgba(79,70,229,0.3);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG GRID */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(79,70,229,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,70,229,0.04) 1px, transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+  z-index:0;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  top:-30%;
+  left:-20%;
+  width:80%;
+  height:80%;
+  background:radial-gradient(ellipse, rgba(79,70,229,0.12) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:1440px;
+  margin:0 auto;
+  padding:24px;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 32px;
+  background:rgba(13,13,31,0.8);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  margin-bottom:28px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-icon{
+  width:46px;
+  height:46px;
+  background:linear-gradient(135deg,#4f46e5,#06b6d4);
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  box-shadow:0 0 20px var(--glow);
+}
+
+.brand-name{
+  font-family:'Clash Display',sans-serif;
+  font-size:1.6rem;
+  font-weight:700;
+  background:linear-gradient(90deg,#a5b4fc,#67e8f9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:-0.5px;
+}
+
+.brand-tag{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.header-pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(79,70,229,0.12);
+  border:1px solid rgba(79,70,229,0.25);
+  padding:8px 16px;
+  border-radius:99px;
+  font-size:13px;
+  color:#a5b4fc;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  background:#4ade80;
+  border-radius:50%;
+  box-shadow:0 0 8px #4ade80;
+  animation:blink 2s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:0.3}
+}
+
+/* API KEY BAR */
+.apibar{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:rgba(13,13,31,0.8);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px 20px;
+  margin-bottom:24px;
+  backdrop-filter:blur(10px);
+}
+
+.apibar label{
+  font-size:13px;
+  color:var(--muted);
+  white-space:nowrap;
+  font-weight:500;
+}
+
+.apibar input{
+  flex:1;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:9px 14px;
+  font-size:14px;
+  outline:none;
+  transition:border-color 0.2s;
+  font-family:'Cabinet Grotesk',sans-serif;
+}
+
+.apibar input:focus{ border-color:var(--accent); }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 18px;
+  border:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-family:'Cabinet Grotesk',sans-serif;
+  white-space:nowrap;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#4f46e5,#6366f1);
+  color:white;
+  box-shadow:0 4px 16px rgba(79,70,229,0.35);
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(79,70,229,0.5);
+}
+
+.btn-outline{
+  background:transparent;
+  color:#a5b4fc;
+  border:1px solid rgba(79,70,229,0.35);
+}
+
+.btn-outline:hover{
+  background:rgba(79,70,229,0.12);
+  border-color:var(--accent);
+  transform:translateY(-1px);
+}
+
+.btn-sm{
+  padding:8px 14px;
+  font-size:13px;
+}
+
+/* TOPIC INPUT */
+.topic-section{
+  background:rgba(13,13,31,0.8);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+  margin-bottom:24px;
+  backdrop-filter:blur(12px);
+}
+
+.section-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.topic-section textarea{
+  width:100%;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:14px;
+  padding:16px;
+  font-size:15px;
+  outline:none;
+  resize:vertical;
+  min-height:100px;
+  transition:border-color 0.2s;
+  font-family:'Cabinet Grotesk',sans-serif;
+  line-height:1.6;
+}
+
+.topic-section textarea:focus{ border-color:var(--accent); }
+.topic-section textarea::placeholder{ color:var(--muted); }
+
+.action-row{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+/* MAIN GRID */
+.main-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.panel{
+  background:rgba(13,13,31,0.8);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  backdrop-filter:blur(12px);
+}
+
+.panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.panel-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Clash Display',sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--text);
+}
+
+.panel-icon{
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+}
+
+.icon-purple{ background:rgba(79,70,229,0.2); }
+.icon-cyan{ background:rgba(6,182,212,0.2); }
+.icon-amber{ background:rgba(245,158,11,0.2); }
+.icon-green{ background:rgba(74,222,128,0.15); }
+
+/* MINDMAP */
+#mindmap-wrap{
+  position:relative;
+  height:540px;
+  border-radius:14px;
+  background:rgba(0,0,0,0.25);
+  overflow:hidden;
+  border:1px solid rgba(79,70,229,0.1);
+}
+
+#mindmap-svg{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+}
+
+.node{
+  position:absolute;
+  padding:10px 16px;
+  border-radius:99px;
+  cursor:grab;
+  user-select:none;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  transition:box-shadow 0.2s;
+  white-space:nowrap;
+}
+
+.node:active{ cursor:grabbing; }
+
+.node.root{
+  background:linear-gradient(135deg,#4f46e5,#06b6d4);
+  color:white;
+  box-shadow:0 0 30px rgba(79,70,229,0.5), 0 0 60px rgba(6,182,212,0.2);
+  font-size:15px;
+  padding:13px 22px;
+  border-radius:16px;
+}
+
+.node.child{
+  background:rgba(17,17,42,0.9);
+  border:1px solid rgba(79,70,229,0.4);
+  color:#a5b4fc;
+  box-shadow:0 4px 20px rgba(79,70,229,0.15);
+}
+
+.node.child:hover{
+  border-color:var(--accent);
+  box-shadow:0 4px 24px rgba(79,70,229,0.35);
+}
+
+@keyframes nodePop{
+  0%{ transform:scale(0.5); opacity:0; }
+  80%{ transform:scale(1.05); }
+  100%{ transform:scale(1); opacity:1; }
+}
+
+.node-enter{ animation:nodePop 0.4s ease forwards; }
+
+/* OUTPUT PANELS */
+.output-scroll{
+  max-height:220px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) transparent;
+}
+
+.output-text{
+  font-size:14px;
+  line-height:1.9;
+  color:#c7d2fe;
+}
+
+.output-text b{ color:var(--text); }
+.output-text br{ display:block; margin:2px 0; }
+
+/* QUIZ CARD */
+.quiz-card{
+  background:rgba(245,158,11,0.06);
+  border:1px solid rgba(245,158,11,0.15);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:12px;
+}
+
+.quiz-card:last-child{ margin-bottom:0; }
+
+/* CHAT */
+.chat-panel{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+.chatbox{
+  height:260px;
+  overflow-y:auto;
+  padding:4px 0;
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) transparent;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.msg{
+  padding:11px 15px;
+  border-radius:14px;
+  font-size:14px;
+  line-height:1.7;
+  max-width:90%;
+  animation:msgIn 0.25s ease;
+}
+
+@keyframes msgIn{
+  from{ opacity:0; transform:translateY(8px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.msg.user{
+  background:linear-gradient(135deg,rgba(79,70,229,0.3),rgba(99,102,241,0.2));
+  border:1px solid rgba(79,70,229,0.25);
+  align-self:flex-end;
+}
+
+.msg.ai{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  align-self:flex-start;
+}
+
+.msg .sender{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.msg.user .sender{ color:#818cf8; }
+.msg.ai .sender{ color:#22d3ee; }
+
+.typing-dots span{
+  display:inline-block;
+  width:6px; height:6px;
+  background:#6366f1;
+  border-radius:50%;
+  margin:0 2px;
+  animation:dot 1.2s infinite;
+}
+
+.typing-dots span:nth-child(2){ animation-delay:0.2s; }
+.typing-dots span:nth-child(3){ animation-delay:0.4s; }
+
+@keyframes dot{
+  0%,80%,100%{ transform:translateY(0); opacity:0.4; }
+  40%{ transform:translateY(-6px); opacity:1; }
+}
+
+.chat-input-row{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+
+.chat-input-row input{
+  flex:1;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:14px;
+  outline:none;
+  transition:border-color 0.2s;
+  font-family:'Cabinet Grotesk',sans-serif;
+}
+
+.chat-input-row input:focus{ border-color:var(--accent); }
+.chat-input-row input::placeholder{ color:var(--muted); }
+
+/* BOTTOM GRID (Insights + Quiz) */
+.bottom-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+/* EMPTY STATE */
+.empty{
+  color:var(--muted);
+  font-size:14px;
+  text-align:center;
+  padding:30px 0;
+}
+
+.empty-icon{
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+/* LOADER SHIMMER */
+.shimmer{
+  background:linear-gradient(90deg,rgba(255,255,255,0.03) 25%,rgba(255,255,255,0.07) 50%,rgba(255,255,255,0.03) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.4s infinite;
+  border-radius:8px;
+  height:14px;
+  margin-bottom:8px;
+}
+
+@keyframes shimmer{
+  0%{ background-position:200% 0; }
+  100%{ background-position:-200% 0; }
+}
+
+/* DIVIDER */
+.divider{
+  border:none;
+  border-top:1px solid var(--border);
+  margin:18px 0;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:28px;
+  right:28px;
+  background:linear-gradient(135deg,#4f46e5,#6366f1);
+  color:white;
+  padding:12px 20px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 8px 30px rgba(79,70,229,0.5);
+  z-index:999;
+  transform:translateY(80px);
+  opacity:0;
+  transition:all 0.3s;
+}
+
+.toast.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main-grid, .bottom-grid{
+    grid-template-columns:1fr;
+  }
+  #mindmap-wrap{ height:400px; }
+  .apibar{ flex-wrap:wrap; }
+  header{ flex-wrap:wrap; gap:12px; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{ width:4px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:var(--accent); border-radius:4px; }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <div class="brand-name">ThinkFlow AI Ultra</div>
+        <div class="brand-tag">Powered by Gemini 2.5 Flash</div>
+      </div>
+    </div>
+    <div class="header-pill">
+      <div class="dot"></div>
+      AI Ready
+    </div>
+  </header>
+
+  <!-- API KEY -->
+  <div class="apibar">
+    <label>🔑 Gemini API Key</label>
+    <input type="password" id="apiKey" placeholder="Paste your Gemini API key here...">
+    <button class="btn btn-primary btn-sm" onclick="saveKey()">Save Key</button>
+  </div>
+
+  <!-- TOPIC INPUT -->
+  <div class="topic-section">
+    <div class="section-title">Enter Your Topic</div>
+    <textarea id="topic" placeholder="Type any topic — e.g. Artificial Intelligence, Climate Change, Machine Learning..."></textarea>
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="generateAll()">⚡ Generate Everything</button>
+      <button class="btn btn-outline" onclick="startVoice()">🎤 Voice Input</button>
+      <button class="btn btn-outline" onclick="downloadPDF()">📄 Export PDF</button>
+    </div>
+  </div>
+
+  <!-- MIND MAP + CHAT -->
+  <div class="main-grid">
+
+    <!-- MIND MAP -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="panel-icon icon-purple">🗺</div>
+          Interactive Mind Map
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="resetMindmap()">↺ Reset</button>
+      </div>
+      <div id="mindmap-wrap">
+        <svg id="mindmap-svg"></svg>
+        <div id="mindmap-nodes"></div>
+        <div class="empty" id="mindmap-empty">
+          <div class="empty-icon">🗺️</div>
+          Generate a topic to see the mind map
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="panel chat-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="panel-icon icon-cyan">💬</div>
+          AI Chat
+        </div>
+      </div>
+      <div class="chatbox" id="chatbox">
+        <div class="msg ai">
+          <div class="sender">ThinkFlow</div>
+          Hey! Generate a topic above, then ask me anything about it 👋
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="btn btn-primary" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INSIGHTS + QUIZ -->
+  <div class="bottom-grid">
+
+    <!-- INSIGHTS -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="panel-icon icon-amber">💎</div>
+          AI Insights
+        </div>
+      </div>
+      <div class="output-scroll">
+        <div id="insights">
+          <div class="empty">
+            <div class="empty-icon">💡</div>
+            Insights will appear here
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="panel-icon icon-green">❓</div>
+          Quiz Generator
+        </div>
+      </div>
+      <div class="output-scroll">
+        <div id="quiz">
+          <div class="empty">
+            <div class="empty-icon">📝</div>
+            Quiz questions will appear here
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+let API_KEY = localStorage.getItem("tf_key") || "";
+let currentTopic = "";
+let nodes = [];
+let connections = [];
+
+document.getElementById("apiKey").value = API_KEY;
+
+/* ── TOAST ── */
+function toast(msg, dur=2500){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=> t.classList.remove("show"), dur);
+}
+
+/* ── SAVE KEY ── */
+function saveKey(){
+  const key = document.getElementById("apiKey").value.trim();
+  if(!key){ toast("⚠️ Enter an API key first"); return; }
+  localStorage.setItem("tf_key", key);
+  API_KEY = key;
+  toast("✅ API key saved!");
+}
+
+/* ── GEMINI API (2.5-flash) ── */
+async function callGemini(prompt){
+  if(!API_KEY){ toast("⚠️ Add your Gemini API key first"); return ""; }
+  try{
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ contents:[{ parts:[{text:prompt}] }] })
+      }
+    );
+    if(!res.ok){
+      const err = await res.json();
+      throw new Error(err.error?.message || "API Error");
+    }
+    const data = await res.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  }catch(err){
+    console.error(err);
+    toast("❌ " + err.message);
+    return "";
+  }
+}
+
+/* ── SHIMMER LOADER ── */
+function shimmerLoader(count=4){
+  return Array.from({length:count}, ()=>`<div class="shimmer"></div>`).join('');
+}
+
+/* ── GENERATE ALL ── */
+async function generateAll(){
+  const topic = document.getElementById("topic").value.trim();
+  if(!topic){ toast("⚠️ Enter a topic first"); return; }
+  currentTopic = topic;
+
+  document.getElementById("insights").innerHTML = shimmerLoader(5);
+  document.getElementById("quiz").innerHTML = shimmerLoader(6);
+  document.getElementById("mindmap-empty") && (document.getElementById("mindmap-empty").style.display="none");
+
+  generateMindmap(topic);
+
+  const [insights, quiz] = await Promise.all([
+    callGemini(`Give detailed, structured insights about: "${topic}". 
+Use **bold** for key terms. Write in clear bullet points with dash (-). 
+Be educational and thorough. Include: Definition, Key Concepts, Real-world Impact, and Future Trends.`),
+
+    callGemini(`Create 5 multiple choice quiz questions about: "${topic}". 
+Format each as:
+Q1. [Question]
+A) Option  B) Option  C) Option  D) Option
+Answer: [correct option]
+
+Make them educational and varied in difficulty.`)
+  ]);
+
+  renderInsights(insights);
+  renderQuiz(quiz);
+  toast("✅ Content generated!");
+}
+
+/* ── RENDER INSIGHTS ── */
+function renderInsights(text){
+  if(!text){ document.getElementById("insights").innerHTML='<div class="empty">No insights generated</div>'; return; }
+  const html = text
+    .replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')
+    .replace(/^- (.+)$/gm,'<div style="display:flex;gap:8px;margin-bottom:8px"><span style="color:#4f46e5;margin-top:2px">▸</span><span>$1</span></div>')
+    .replace(/\n/g,'<br>');
+  document.getElementById("insights").innerHTML = `<div class="output-text">${html}</div>`;
+}
+
+/* ── RENDER QUIZ ── */
+function renderQuiz(text){
+  if(!text){ document.getElementById("quiz").innerHTML='<div class="empty">No quiz generated</div>'; return; }
+  const blocks = text.split(/\n(?=Q\d+\.)/g).filter(b=>b.trim());
+  const html = blocks.map(b=>{
+    const lines = b.trim().split('\n');
+    const q = lines[0];
+    const opts = lines.slice(1).filter(l=> /^[A-D]\)/.test(l.trim()) || l.toLowerCase().startsWith('answer'));
+    return `<div class="quiz-card">
+      <div style="font-weight:700;font-size:14px;margin-bottom:10px;color:#fcd34d">${q}</div>
+      ${opts.map(o=> o.toLowerCase().startsWith('answer')
+        ? `<div style="margin-top:8px;font-size:13px;color:#4ade80;font-weight:600">${o}</div>`
+        : `<div style="font-size:13px;margin-bottom:5px;color:#c7d2fe">${o}</div>`
+      ).join('')}
+    </div>`;
+  }).join('');
+  document.getElementById("quiz").innerHTML = html || `<div class="output-text">${text.replace(/\n/g,'<br>')}</div>`;
+}
+
+/* ── MIND MAP ── */
+const BRANCHES = ["Core Concepts","Applications","Advantages","Challenges","Future Trends","Key Examples"];
+const COLORS = ["#4f46e5","#06b6d4","#f59e0b","#ec4899","#10b981","#8b5cf6"];
+
+let dragging=null, dOffX=0, dOffY=0;
+let nodeData=[];
+
+function generateMindmap(topic){
+  const wrap = document.getElementById("mindmap-wrap");
+  const nodesDiv = document.getElementById("mindmap-nodes");
+  const svg = document.getElementById("mindmap-svg");
+  nodesDiv.innerHTML="";
+  svg.innerHTML="";
+  nodeData=[];
+
+  const W = wrap.offsetWidth || 600;
+  const H = wrap.offsetHeight || 540;
+  const cx = W/2, cy = H/2;
+
+  // root
+  const root = addNode(topic, cx, cy, true, "#4f46e5", 0, nodesDiv);
+  nodeData.push({id:0, x:cx, y:cy, isRoot:true});
+
+  BRANCHES.forEach((b,i)=>{
+    const angle = (Math.PI*2/BRANCHES.length)*i - Math.PI/2;
+    const rx = 210, ry = 170;
+    const nx = cx + Math.cos(angle)*rx;
+    const ny = cy + Math.sin(angle)*ry;
+    addNode(b, nx, ny, false, COLORS[i], i+1, nodesDiv);
+    nodeData.push({id:i+1, x:nx, y:ny, isRoot:false, parentId:0});
+  });
+
+  drawConnections();
+}
+
+function addNode(text, x, y, isRoot, color, id, container){
+  const div = document.createElement("div");
+  div.className = isRoot ? "node root node-enter" : "node child node-enter";
+  div.textContent = text;
+  div.dataset.id = id;
+  div.style.animationDelay = (id*0.07)+"s";
+
+  const el = container.appendChild(div);
+  const w = isRoot ? 150 : 120;
+  const h = isRoot ? 46 : 38;
+  div.style.left = (x - w/2)+"px";
+  div.style.top = (y - h/2)+"px";
+  if(!isRoot) div.style.borderColor = color+"66";
+
+  div.addEventListener("mousedown", e=>{ dragging=div; dOffX=e.clientX-div.offsetLeft; dOffY=e.clientY-div.offsetTop; e.preventDefault(); });
+  return div;
+}
+
+document.addEventListener("mousemove", e=>{
+  if(!dragging) return;
+  const id = parseInt(dragging.dataset.id);
+  const x = e.clientX - dOffX;
+  const y = e.clientY - dOffY;
+  dragging.style.left = x+"px";
+  dragging.style.top = y+"px";
+  const nd = nodeData.find(n=>n.id===id);
+  if(nd){
+    const w = dragging.offsetWidth;
+    const h = dragging.offsetHeight;
+    nd.x = x + w/2;
+    nd.y = y + h/2;
+    drawConnections();
+  }
+});
+
+document.addEventListener("mouseup", ()=>{ dragging=null; });
+
+function drawConnections(){
+  const svg = document.getElementById("mindmap-svg");
+  svg.innerHTML="";
+  const root = nodeData.find(n=>n.isRoot);
+  if(!root) return;
+  nodeData.filter(n=>!n.isRoot).forEach((n,i)=>{
+    const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1", root.x);
+    line.setAttribute("y1", root.y);
+    line.setAttribute("x2", n.x);
+    line.setAttribute("y2", n.y);
+    line.setAttribute("stroke", COLORS[i]);
+    line.setAttribute("stroke-width","1.5");
+    line.setAttribute("stroke-opacity","0.4");
+    line.setAttribute("stroke-dasharray","5 4");
+    svg.appendChild(line);
+  });
+}
+
+function resetMindmap(){
+  document.getElementById("mindmap-nodes").innerHTML="";
+  document.getElementById("mindmap-svg").innerHTML="";
+  nodeData=[];
+  const empty = document.getElementById("mindmap-empty");
+  if(empty) empty.style.display="block";
+}
+
+/* ── CHAT ── */
+async function sendChat(){
+  const input = document.getElementById("chatInput");
+  const msg = input.value.trim();
+  if(!msg) return;
+
+  const box = document.getElementById("chatbox");
+
+  box.innerHTML += `<div class="msg user"><div class="sender">You</div>${msg}</div>`;
+  input.value="";
+
+  const typingId = "typing_"+Date.now();
+  box.innerHTML += `<div class="msg ai" id="${typingId}"><div class="sender">ThinkFlow</div><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  box.scrollTop = box.scrollHeight;
+
+  const reply = await callGemini(
+    `Context topic: "${currentTopic || 'general'}"\n\nUser asks: "${msg}"\n\nGive a concise, helpful, conversational answer. Keep it to 2-3 sentences unless more detail is needed.`
+  );
+
+  const typingEl = document.getElementById(typingId);
+  if(typingEl) typingEl.outerHTML = `<div class="msg ai"><div class="sender">ThinkFlow</div>${reply || "Sorry, couldn't get a response."}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ── VOICE ── */
+function startVoice(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast("❌ Voice not supported in this browser"); return; }
+  const rec = new SR();
+  rec.lang="en-US";
+  rec.start();
+  toast("🎤 Listening...", 3000);
+  rec.onresult = e=>{
+    document.getElementById("topic").value = e.results[0][0].transcript;
+    toast("✅ Voice captured!");
+  };
+  rec.onerror = ()=> toast("❌ Voice input failed");
+}
+
+/* ── PDF ── */
+function downloadPDF(){
+  toast("📄 Opening print dialog...");
+  setTimeout(()=> window.print(), 400);
+}
+
+</script>
+</body>
+</html>
